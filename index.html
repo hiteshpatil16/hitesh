@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Booking System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Online Booking System</h1>
+
+  <div class="container">
+    <!-- Menu -->
+    <div class="menu">
+      <button onclick="openBox('movieBox')">🎬 Movie</button>
+      <button onclick="openBox('hotelBox')">🏨 Hotel</button>
+      <button onclick="openBox('doctorBox')">🔗 Doctor</button>
+      <button onclick="openBox('restaurantBox')">🍽 Restaurant</button>
+    </div>
+
+    <div class="grid">
+      <!-- Movie Booking -->
+      <div class="card hidden" id="movieBox">
+        <h2>🎬 Movie Ticket Booking</h2>
+        <div id="movieStep1">
+          <label>Select Movie</label>
+          <select id="movieName">
+            <option value="">-- Choose --</option>
+            <option value="Avengers: Endgame">Avengers: Endgame</option>
+            <option value="KGF Chapter 2">KGF Chapter 2</option>
+            <option value="Pathaan">Pathaan</option>
+            <option value="RRR">RRR</option>
+          </select>
+          <div class="btnRow">
+            <button onclick="goBack()">Back</button>
+            <button onclick="validateStep('movieStep1','movieStep2',['movieName'])">Next</button>
+          </div>
+        </div>
+
+        <div id="movieStep2" class="hidden">
+          <h3>Choose Seats (₹150 per seat)</h3>
+          <div class="seats" id="seatGrid"></div>
+          <p>Selected: <span id="selectedSeats">None</span></p>
+          <div class="btnRow">
+            <button onclick="prevStep('movieStep2','movieStep1')">Back</button>
+            <button onclick="validateSeats('movieStep2','movieStep3')">Next</button>
+          </div>
+        </div>
+
+        <div id="movieStep3" class="hidden">
+          <label>Name</label><input type="text" id="movieUser">
+          <label>Email</label><input type="email" id="movieEmail">
+          <div class="btnRow">
+            <button onclick="prevStep('movieStep3','movieStep2')">Back</button>
+            <button onclick="showSummary('movie')">Proceed to Summary</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotel Booking -->
+      <div class="card hidden" id="hotelBox">
+        <h2>🏨 Hotel Room Booking</h2>
+        <div id="hotelStep1">
+          <label>Room Type</label>
+          <select id="roomType">
+            <option value="">-- Choose --</option>
+            <option value="Single Non-AC - 800">Single Non-AC - ₹800/night</option>
+            <option value="Single AC - 1200">Single AC - ₹1200/night</option>
+            <option value="Double Non-AC - 1500">Double Non-AC - ₹1500/night</option>
+            <option value="Double AC - 2200">Double AC - ₹2200/night</option>
+          </select>
+          <div class="btnRow">
+            <button onclick="goBack()">Back</button>
+            <button onclick="validateStep('hotelStep1','hotelStep2',['roomType'])">Next</button>
+          </div>
+        </div>
+
+        <div id="hotelStep2" class="hidden">
+          <label>Name</label><input type="text" id="hotelUser">
+          <label>Aadhar no.</label><input type="number" id="hotelAadhar">
+          <label>Check-in Date</label><input type="date" id="checkIn">
+          <label>Check-out Date</label><input type="date" id="checkOut">
+          <div class="btnRow">
+            <button onclick="prevStep('hotelStep2','hotelStep1')">Back</button>
+            <button onclick="showSummary('hotel')">Proceed to Summary</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Doctor Booking -->
+      <div class="card hidden" id="doctorBox">
+        <h2>🔗 Doctor Appointment</h2>
+        <div id="doctorStep1">
+          <label>Select Doctor Type</label>
+          <select id="doctorType">
+            <option value="">-- Choose --</option>
+            <option value="Heart Specialist - 500">Heart Specialist - ₹500</option>
+            <option value="Dental Doctor - 300">Dental Doctor - ₹300</option>
+            <option value="Skin Specialist - 400">Skin Specialist - ₹400</option>
+          </select>
+          <div class="btnRow">
+            <button onclick="goBack()">Back</button>
+            <button onclick="validateStep('doctorStep1','doctorStep2',['doctorType'])">Next</button>
+          </div>
+        </div>
+
+        <div id="doctorStep2" class="hidden">
+          <label>Date</label><input type="date" id="docDate">
+          <label>Time</label><input type="time" id="docTime">
+          <label>Name</label><input type="text" id="docName">
+          <label>Email</label><input type="email" id="docEmail">
+          <div class="btnRow">
+            <button onclick="prevStep('doctorStep2','doctorStep1')">Back</button>
+            <button onclick="showSummary('doctor')">Proceed to Summary</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Restaurant Booking -->
+      <div class="card hidden" id="restaurantBox">
+        <h2>🍽 Restaurant Table Booking</h2>
+        <div id="restStep1">
+          <label>Table Type</label>
+          <select id="tableType">
+            <option value="">-- Choose --</option>
+            <option value="2 Person Table - 500">2 Person Table - ₹500</option>
+            <option value="4 Person Table - 900">4 Person Table - ₹900</option>
+            <option value="6 Person Table - 1300">6 Person Table - ₹1300</option>
+          </select>
+          <div class="btnRow">
+            <button onclick="goBack()">Back</button>
+            <button onclick="validateStep('restStep1','restStep2',['tableType'])">Next</button>
+          </div>
+        </div>
+
+        <div id="restStep2" class="hidden">
+          <label>Date</label><input type="date" id="restDate">
+          <label>Time</label><input type="time" id="restTime">
+          <label>Name</label><input type="text" id="restName">
+          <label>Email</label><input type="email" id="restEmail">
+          <div class="btnRow">
+            <button onclick="prevStep('restStep2','restStep1')">Back</button>
+            <button onclick="showSummary('restaurant')">Proceed to Summary</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Page -->
+      <div class="card hidden" id="summaryBox">
+        <h2>📝 Booking Summary</h2>
+        <div id="summaryDetails"></div>
+        <div class="btnRow">
+          <button onclick="goBackToBooking()">Back</button>
+          <button onclick="openBox('paymentBox')">Proceed to Payment</button>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="card hidden" id="paymentBox">
+        <h2>💳 Payment</h2>
+        <label>Choose Payment Method</label>
+        <select id="paymentMethod">
+          <option value="">-- Choose --</option>
+          <option>UPI</option>
+          <option>Credit/Debit Card</option>
+          <option>Net Banking</option>
+        </select>
+        <div class="btnRow">
+          <button onclick="goBack()">Back</button>
+          <button onclick="validateStep('paymentBox',null,['paymentMethod'],true)">Pay & Confirm</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
